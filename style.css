@@ -1,8 +1,12 @@
+/* ================= PART 2: GLOBAL RESET ================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
+/* Smooth navigation scrolling */
 
 html {
     scroll-behavior: smooth;
@@ -12,12 +16,17 @@ button, input, select {
     font-family: inherit;
 }
 
+/* Base page theme */
+
 body {
     background: #08111f;
     color: #edf4ff;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
 }
+
+
+/* ================= PART 2: HEADER STYLING ================= */
 
 .topbar {
     background: #111f34;
@@ -104,6 +113,9 @@ button:hover {
     background: #1765c3;
 }
 
+
+/* ================= PART 3: MAIN PAGE ================= */
+
 .page {
     padding: 35px 5%;
 }
@@ -111,6 +123,9 @@ button:hover {
 .page p {
     color: #91a8c5;
 }
+
+
+/* ================= PART 3: KPI CARDS ================= */
 
 .kpi-grid {
     display: grid;
@@ -153,6 +168,9 @@ button:hover {
     font-size: 12px;
 }
 
+
+/* ================= PART 4: SECTION HEADING ================= */
+
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -178,6 +196,9 @@ button:hover {
     white-space: nowrap;
 }
 
+
+/* ================= PART 4: COMMON PANEL STYLING ================= */
+
 .panel {
     padding: 22px;
     margin-bottom: 20px;
@@ -201,6 +222,9 @@ button:hover {
     color: #91a8c5;
     font-size: 12px;
 }
+
+
+/* ================= PART 4: SEARCH AND TABLE ================= */
 
 #rover-search, .metric-heading select {
     background: #0b1627;
@@ -260,4 +284,82 @@ tbody td:nth-child(3) {
     color: #91a8c5;
     font-size: 12px;
     margin-top: 12px;
+}
+
+
+/* ================= ROVER MEDIA SECTION ================= */
+
+.rover-media {
+    margin-top: 25px;
+}
+
+.media-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.media-card {
+    width: 100%;
+    overflow: hidden;
+    background: #0b1627;
+    border: 1px solid #2a4262;
+    border-radius: 10px;
+}
+
+.media-card img,
+.media-card video {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    background: #08111f;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .media-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 20px 4%;
+    }
+
 }
